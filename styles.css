@@ -1,0 +1,813 @@
+@import 
+url('https://fonts.googleapis.com/css2?family=Open+Sans:ital@1&display=swap');
+
+:root{
+	--extra-light: #f3f4f6;
+}
+
+* {
+	padding: 0;
+	margin: 0;
+	box-sizing: border-box;
+	font-family: "Open Sans", sans-serif;
+}
+
+a {
+	text-decoration: none;
+	--extra-light: #f3f4f6;
+}
+
+a:link, a:visited {
+  color: white; 
+}
+
+body {
+	font-family: "Open Sans", sans-serif;
+	height: 100vh;
+	background-color: #e1e3e6; 
+	background-position: center center;
+	background-size: cover;
+	background-repeat: no-repeat;
+}
+
+input, textarea {
+	border: 1px solid #eee;
+	border-radius: 4px;
+	color: #686868;
+	width: 100%;
+	margin-top: 4px;
+	font-size: 16px;
+	padding: 4px 16px;
+	height: 48px;
+	font-size: 20px;
+}
+
+input:focus, 
+textarea:focus {
+	outline: none;
+}
+
+header {
+	position: relative;
+}
+
+#main-nav {
+	height: 80px; 
+	width: 100%;
+	margin: auto;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	position: relative;
+	padding: 0 16px 0 0;
+	background-color: #121212; 
+	
+}
+
+.nav_logo  {
+	font-size: 1.5rem; 
+	font-weight: 300;
+	color: var(--extra-light);
+	border-radius: 0.7rem;
+	padding-left: 5px;
+	padding-right: 5px;
+}
+
+.nav_links {
+	position: absolute;
+	right: 0;
+	top: 80px;
+	width: 100%;
+	list-style: none;
+	display: none; 
+	flex-direction: column;
+	gap: 0.5rem;
+	padding: 0.5rem;
+	border-radius: 1rem;
+	background-color: rgba(255, 255, 255, 0.1);
+}
+
+.open {
+	display: flex;
+}
+
+.nav_links .link {
+	font-size: 1.25rem;
+	color: var(--extra-light);
+	text-align: center;
+	width: 100%;
+	margin: 0;
+	padding: 0.5rem 1rem;
+	border-radius: 0.5rem;
+	cursor: pointer;
+	transition: 0.3s;
+	vertical-align: middle;
+	line-height: 1;
+}
+
+.search_btn {
+	display: block;
+	color: var(--extra-light);
+	font-size: 1.5rem;
+}
+
+#searchbox {
+	position: fixed;
+	right: 0;
+	width: 500px; 
+	z-index: 50;
+	transition: 0.2s;
+	visibility: hidden;
+}
+
+#searchbox.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+#searchbox input {
+	height: 48px;
+	width: 100%;
+}
+
+.mobile-search {
+	display: none;
+}
+
+.nav_links .link:hover {
+	background-color: rgba(255, 255, 255, 0.1);
+}
+
+.toggle_btn {
+	display: block;
+	color: var(--extra-light);
+	font-size: 2rem;
+}
+
+.hero {
+	max-width: 1200px;
+	height: calc(100vh - 80px);
+	margin: auto;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	color: var(--extra-light);
+	padding-top: 150px;
+	padding-bottom: 150px;
+}
+
+.hero_content {
+	margin-top: 50px;
+	color: #121212;
+}
+
+.hero h2 {
+	font-size: 3rem;
+	font-weight: 700;
+	line-height: 1rem;
+}
+
+.hero h1 {
+	font-size: 6rem;
+	font-weight: 700;
+}
+
+.hero button {
+	width: 150px; 
+	padding: 0.75rem;
+	font-size: 1rem;
+	border-radius: 1rem;
+	cursor: pointer;
+	border: none;
+}
+
+.login_buttons {
+	margin-left: 300px;
+	display: flex;
+	flex-direction: column;
+	cursor: pointer;
+	
+}
+
+.login-btn {
+	background-color: #121212;
+	color: #f3f4f6;
+	border-radius: 24px;
+	position: relative;
+	padding: 0 16px;
+	text-decoration: none;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 8px;
+	height: 65px;
+	width: 100%;
+	cursor: pointer;
+	margin-top: 40px;	
+	margin-right: 60px;
+}
+
+/* Login Window */
+
+.window-wrap {
+	background-color: rgba(57, 57, 57, 0.61);
+	width: 100vw;
+	height: 100vh;
+	padding: 0;
+	top: 0; 
+	left: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	position: fixed;
+	z-index: 999;
+}
+
+#admin-login-window, #user-login-window {
+	display: none;
+}
+
+.window {
+	display: flex;
+	top: unset;
+	flex-basis: 400px;
+	border: 1px solid rgba(0, 0, 0, .2);
+	background-clip: padding-box;
+	width: 400px;
+	max-height: 95%;
+	border-radius: 4px;
+	outline: 0; 
+	overflow-x: hidden;
+	overflow-y: auto;
+	background-color: #f3f4f6;
+	z-index: 11;
+	padding: 0;
+	position: relative; 
+}
+
+.content-wrap {
+	padding: 0;
+	height: max-content;
+	position: relative;
+	min-height: 1px;
+	padding-left: 10px;
+	padding-right: 10px;
+	background-color: #f3f4f6;
+	border: 1px solid transparent;
+	max-width: 700px;
+	display: flex;
+	justify-content: center;
+	width: 100%; 
+}
+
+.content-wrap-second {
+	width: 100%;
+	padding: 40px 40px; 
+	text-align: left;
+}
+
+.window-content {
+	padding: 0 12px; 
+}
+
+form {
+	display: block; 
+	margin-top: 0em;
+	unicode-bidi: isolate;
+}
+
+.default-style-button {
+	background-color: #121212;
+	color: #f3f4f6;
+	border: none;
+	border-radius: 24px;
+	font-weight: bold;
+	position: relative;
+	padding: 0 16px;
+	text-decoration: none;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 8px;
+	height: 48px;
+	width: 100%;
+	cursor: pointer;
+	margin-top: 40px;
+}
+
+
+.login-close-btn {
+	font-size: 2.5rem;
+	right: 20px;
+	top: 10px;
+	position: absolute;
+	z-index: 12;
+	cursor: pointer;
+}
+
+
+.login-input {
+	box-shadow: none;
+	border-radius: 4px;
+	background-color: #fafafa;
+	color: #222222; 
+	margin-top: 4px;
+	height: 48px;
+	display: block;
+	width: 100%;
+	border: 1px solid #eee;
+	transition: border-color ease-in-out .15s, box-shadow ease-in-out .15s;
+}
+
+.register-button {
+	background-color: #f3f4f6;
+	border-color: #121212;
+	padding: 0 16px; 
+	cursor: pointer;
+	width: 100%;
+	height: 48px;
+	font-size: 16px;
+	box-sizing: border-box;
+	border: none;
+	border-radius: 24px;
+	font-weight: 700; 
+	text-decoration: none;
+	position: relative;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 8px;
+	margin-top: 40px;
+}
+
+.register-button:hover {
+	background-color: rgba(0, 0, 0, 0.089);
+}
+
+#register-form {
+	display: none;
+}
+
+.custom-file-input {
+	display: flex;
+	gap: 10px;
+}
+
+input[type="file"] {
+	display: none;
+}
+
+.file-label {
+	background-color: black;
+	color: #fafafa;
+	margin-top: 4px;
+	font-size: 15px;
+	border-radius: 24px;
+	padding: 8px 12px;
+	cursor: pointer;
+}
+
+.error-border {
+	border: 1px solid #9e1d42 !important;
+}
+
+.error {
+	color: #9e1d42;
+}
+
+
+.notification {
+	padding: 15px;
+	margin-bottom: 20px;
+	border-radius: 5px;
+	color: #fff;
+	font-size: 16px;
+	text-align: center;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+.notification.success {
+	background-color: #4CAF50;
+}
+
+.notification.error {
+	background-color: #f44336; 
+}
+
+/**************************************************/
+
+@media screen and (min-width: 640px) {
+	.nav_links {
+		width: 250px;
+	}
+}
+
+
+@media screen and (min-width: 1024px) {
+	.nav_links {
+		position: unset;
+		width: unset;
+		flex-direction: row;
+		gap: 0.5rem;
+		display: flex !important;
+		background: transparent;
+	}
+}
+
+/* !!!!!!!!!!!!!!!!!!!DASHBOARD PAGE!!!!!!!!!!!!!!!!! */
+
+
+.page-layout {
+	display: flex;
+	min-height: 100vh;
+}
+
+
+.side-bar {
+	width: 25%;
+	background-color: #121212;
+	padding: 20px;
+	color: white;
+	display: flex;
+	flex-direction: column;
+}
+
+.left-menu-item-container {
+	list-style-type: none;
+	margin-bottom: 10px;
+  cursor: pointer;
+  padding: 10px;
+  background-color: #34495e;
+  border-radius: 5px;
+  text-align: center; 
+  transition: background-color 0.3s;
+}
+
+.left-menu-item-container:hover {
+	background-color: #1abc9c;
+}
+
+.left-menu-item-button-container {
+	display: flex;
+	list-style-type: none;
+	justify-content: center;
+}
+
+#create-issue-button:hover {
+	background-color: #2c742f;
+}
+
+.wide-column-wrap {
+	width: 75%;
+	padding: 20px;
+	display: none; 
+}
+
+.wide-column-wrap.active {
+	display: block;
+}
+
+/* DASHBOARD TABLES */
+.table {
+	width: 100%;
+	border-collapse: collapse;
+	margin-top: 20px;
+}
+
+.table th, .table td {
+	padding: 10px;
+	text-align: left;
+	border-bottom: 1px solid #ddd;
+}
+
+.table th {
+	background-color: #34495e;
+	color: white;
+}
+
+
+.edit-btn, .delete-btn {
+	background-color: #34495e;
+	color: white;
+	cursor: pointer;
+	padding: 5px 10px;	
+	margin: 1px 5px;
+	border-radius: 3px;
+	border: none;
+}
+
+.edit-btn:hover, .delete-btn:hover {
+	background-color: #1abc9c;
+}
+
+.add-button {
+	background-color: #34495e;
+	color: white;
+	padding: 10px;
+	border: none;
+	border-radius: 5px;
+	cursor: pointer;
+	float: right;
+}
+
+.add-button:hover {
+	background-color: #1abc9c;
+}
+
+#edit-item-window, #add-everything-window {
+	display: none; 
+} 
+
+#edit-book-section, #add-book-section {
+	display: none;
+}
+.add-book-selector {
+	display: flex;
+	margin-bottom: 4px;
+	
+}
+
+.add-book-options {
+	border: 1px solid #eee;
+	border-radius: 4px;
+	color: #686868;
+	width: 100%;
+	margin-top: 4px;
+	font-size: 16px;
+	padding: 4px 16px;
+	height: 48px;
+	font-size: 20px;
+}
+
+
+.add-book-options :first-child {
+	color: #686868;
+}
+
+option {
+	color: #121212;
+}
+
+.book-avaliable {
+	display: flex;
+	align-items: center;
+}
+
+/* ADD ISSUE WINDOW */
+
+#create-issue-window {
+	display: none;
+}
+
+.book-issue-name {
+	display: none;
+}
+
+.add-book-radio {
+	display: flex;
+	gap: 5px;
+	margin-left: 10px;
+	align-items: center;
+} 
+
+.add-book-radio input[type="radio"] {
+	margin-right: 5px;
+	transform: scale(1);
+}
+
+
+.add-book-radio label {
+	font-weight: bold;
+}
+
+
+.add-book-radio label[for="no"], .add-book-radio label[for="edit-no"] {
+	color: red; 
+}
+
+.add-book-radio label[for="yes"], .add-book-radio label[for="edit-yes"] {
+	color: green; 
+}
+
+@media print {
+	
+	.side-bar {
+			display: none;
+	}
+
+	.table {
+			table-layout: auto;
+			width: 100%;
+			font-size: 12px;
+			border: 1px solid #000;
+	}
+
+	.table th, .table td {
+			border: 1px solid #000;
+			padding: 5px;
+	}
+
+	.admin-only {
+			display: none;
+	}
+
+	.page-layout {
+			margin: 0;
+			padding: 0;
+			width: 100%;
+	}
+
+	.page-block {
+			margin: 0;
+	}
+}
+
+/* !!!!!!!!!!!!!!!!!!!! PROFILE PAGE !!!!!!!!!!!!!!!!!!!!! */
+
+
+
+.profile-container {
+	max-width: 800px;
+	margin: 50px auto;
+	padding: 20px;
+	background-color: white;
+	border-radius: 10px;
+	box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+
+.profile-header {
+	text-align: center;
+	margin-bottom: 5px;
+}
+
+.profile-pic {
+	width: 120px;
+	height: 120px;
+	border-radius: 50%;
+	object-fit: cover;
+}
+
+.upload-btn {
+	display: inline-block;
+	margin-top: 10px;
+	padding: 8px 20px;
+	background-color: #4CAF50;
+	color: white;
+	border: none;
+	border-radius: 5px;
+	cursor: pointer;
+	font-size: 14px;
+}
+
+#file-attach {
+	display: none;
+}
+
+.save-btn {
+	background-color: #4CAF50;
+	color: white;
+	border: none;
+	padding: 12px;
+	font-size: 16px;
+	border-radius: 5px;
+	cursor: pointer;
+	transition: background-color 0.3s;
+}
+
+.save-btn:hover {
+	background-color: #45a049;
+}
+
+label {
+	font-size: 18px;
+	color: #333;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+	.profile-container {
+			padding: 15px;
+	}
+
+	.save-btn {
+			width: 100%;
+	}
+}
+
+/* !!!!!!!!!!!!!!!!!!!STATISTICS PAGE!!!!!!!!!!!!!!!!!!!!!!!! */
+
+	.stats-container {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-around;
+	padding: 20px;
+}
+
+
+.stat-card {
+	background-color: white;
+	width: 300px;
+	padding: 20px;
+	margin: 15px;
+	border-radius: 8px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+	text-align: center;
+}
+
+.stat-card h2 {
+	font-size: 2rem;
+	color: #333;
+	margin-bottom: 10px;
+}
+
+.stat-card p {
+	font-size: 1.2rem;
+	color: #242424;
+}
+
+
+.stat-book-issue {
+	background-color: #FFD700;
+}
+
+.stat-book-returned {
+	background-color: #8FBC8F;
+}
+
+.stat-book-not-returned {
+	background-color: #FF6347;
+}
+
+.stat-books-total {
+	background-color: #1E90FF;
+}
+
+.stat-authors-total {
+	background-color: #FF69B4;
+}
+
+.stat-categories-total {
+	background-color: #9370DB;
+}
+
+.stat-libraries-total {
+	background-color: #FFB6C1;
+}
+
+
+/* !!!!!!!!!!!!!!! USERS PAGE !!!!!!!!!!!!!! */
+
+#users-section, .issues-section {
+	width: 100%;
+}
+
+.small-profile-pic {
+	width: 50px; 
+	height: 50px; 
+  border-radius: 50%; 
+  object-fit: cover; 
+}
+
+
+/* !!!!!!!!!!!!!!! MY ISSUES PAGE !!!!!!!!!!!!!! */
+
+.issue-status-red {
+	color: red;
+	font-weight: bold;
+}
+
+.issue-status-green {
+	color: green;
+	font-weight: bold;
+}
+
+
+/* !!!!!!!!!!!!!!! SERVER SIDE PAGES !!!!!!!!!!!!!! */
+
+.pagination {
+	text-align: center;
+	margin-top: 20px;
+}
+
+.pagination a {
+	padding: 8px 16px;
+	margin: 0 5px;
+	background-color: #34495e;
+	color: white;
+	border-radius: 5px;
+	text-decoration: none;
+}
+
+.pagination .current-page {
+	padding: 8px 16px;
+	margin: 0 5px;
+	background-color: #1abc9c;
+	color: white;
+	border-radius: 5px;
+}
+
+.pagination a:hover {
+	background-color: #1abc9c;
+}

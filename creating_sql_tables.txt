@@ -1,0 +1,150 @@
+1. CATEGORIES TABLE 
+
+CREATE TABLE BOOK_CATEGORIES (
+    category_id INT(11) AUTO_INCREMENT PRIMARY KEY,
+    category_name VARCHAR(255) NOT NULL,
+    category_status ENUM('Enable', 'Disable') NOT NULL DEFAULT 'Enable',
+    category_created_on DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    category_updated_on DATETIME NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP
+);
+
+INSERT INTO `BOOK_CATEGORIES` (`category_name`, `category_status`, `category_created_on`, `category_updated_on`)
+VALUES 
+('Fiction', 'Enable', NOW(), NULL),
+('Non-fiction', 'Enable', NOW(), NULL),
+('Science Fiction', 'Enable', NOW(), NULL),
+('Fantasy', 'Enable', NOW(), NULL),
+('Thriller', 'Enable', NOW(), NULL),
+('Horror', 'Enable', NOW(), NULL),
+('Romance', 'Enable', NOW(), NULL),
+('Adventure', 'Enable', NOW(), NULL),
+('Mystery', 'Enable', NOW(), NULL);
+
+
+2. AUTHORS TABLE
+
+CREATE TABLE BOOK_AUTHORS (
+    author_id INT(11) AUTO_INCREMENT PRIMARY KEY,
+    author_name VARCHAR(255) NOT NULL,
+    author_status ENUM('Enable', 'Disable') NOT NULL DEFAULT 'Enable',
+    author_created_on DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    author_updated_on DATETIME NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP
+);
+
+INSERT INTO `book_authors` (`author_name`, `author_status`, `author_created_on`, `author_updated_on`)
+VALUES 
+('J.K. Rowling', 'Enable', NOW(), NULL),
+('George R.R. Martin', 'Enable', NOW(), NULL),
+('Agatha Christie', 'Enable', NOW(), NULL),
+('Stephen King', 'Enable', NOW(), NULL),
+('Mark Twain', 'Enable', NOW(), NULL),
+('Fyodor Dostoevsky ', 'Enable', NOW(), NULL),
+('George Orwell', 'Enable', NOW(), NULL),
+('Jane Austen', 'Enable', NOW(), NULL),
+('Leo Tolstoy ', 'Enable', NOW(), NULL),
+('Franz Kafka', 'Enable', NOW(), NULL),
+('Victor Hugo', 'Enable', NOW(), NULL),
+('Alexandre Dumas', 'Enable', NOW(), NULL),
+('Haruki Murakami', 'Enable', NOW(), NULL);
+
+
+3. LIBRARIES TABLE 
+
+CREATE TABLE BOOK_LIBRARIES (
+    library_id INT(11) AUTO_INCREMENT PRIMARY KEY,
+    library_name VARCHAR(255) NOT NULL,
+    library_status ENUM('Enable', 'Disable') NOT NULL DEFAULT 'Enable',
+    library_created_on DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    library_updated_on DATETIME NULL DEFAULT NULL ON UPDATE CURRENT_TIMESTAMP
+);
+
+INSERT INTO `book_libraries` (`library_name`, `library_status`, `library_created_on`, `library_updated_on`)
+VALUES 
+('Národní Knihovna, Prague 1', 'Enable', NOW(), NULL),
+('Městská knihovna, Prague 1', 'Enable', NOW(), NULL),
+('Knihovna Václava Havla, Prague 1', 'Enable', NOW(), NULL),
+('Knihovna Akademie Věd, Prague 2', 'Enable', NOW(), NULL),
+('Univerzitní Knihovna, Prague 5', 'Enable', NOW(), NULL);
+
+4. ADMIN 
+
+CREATE TABLE admin (
+    admin_id INT(11) AUTO_INCREMENT PRIMARY KEY,
+    admin_email VARCHAR(255) NOT NULL,
+    admin_password VARCHAR(255) NOT NULL,
+    admin_created_on DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+INSERT INTO admin (admin_email, admin_password) 
+VALUES ('abcd@gmail.com', '123456');
+
+5. USER 
+
+CREATE TABLE user (
+    user_id INT(11) AUTO_INCREMENT PRIMARY KEY,
+    user_name VARCHAR(255) NOT NULL,
+    user_profile_pic VARCHAR(255) DEFAULT NULL,
+    user_email_address VARCHAR(255) NOT NULL,
+    user_password VARCHAR(255) NOT NULL, 
+    user_role ENUM('User', 'Admin') NOT NULL DEFAULT 'User',
+    user_created_on DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    user_updated_on DATETIME DEFAULT NULL
+);
+
+
+6. BOOKS 
+
+CREATE TABLE books (
+    book_id INT(11) AUTO_INCREMENT PRIMARY KEY,
+    book_name VARCHAR(100) NOT NULL,
+    book_category INT(11) NOT NULL,
+    book_author INT(11) NOT NULL,
+    book_library INT(11) NOT NULL,
+    book_isbn_number VARCHAR(20) NOT NULL,
+    book_no_of_copy INT(11) NOT NULL,
+    book_status ENUM('Enable', 'Disable') NOT NULL DEFAULT 'Enable',
+    book_added_on DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    book_updated_on DATETIME DEFAULT NULL,
+    
+    -- Foreign key relationships
+    CONSTRAINT fk_book_category FOREIGN KEY (book_category) REFERENCES book_categories(category_id) ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT fk_book_author FOREIGN KEY (book_author) REFERENCES book_authors(author_id) ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT fk_book_library FOREIGN KEY (book_library) REFERENCES book_libraries(library_id) ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+INSERT INTO `books` 
+(`book_name`, `book_category`, `book_author`, `book_library`, `book_isbn_number`, `book_no_of_copy`, `book_status`, `book_added_on`, `book_updated_on`)
+VALUES
+('Harry Potter and the Philosopher\'s Stone', 4, 1, 1, '978-0747532743', 5, 'Enable', NOW(), NULL),
+('A Game of Thrones', 4, 2, 2, '978-0553103540', 3, 'Enable', NOW(), NULL),
+('Murder on the Orient Express', 9, 3, 3, '978-0062693662', 4, 'Enable', NOW(), NULL),
+('The Shining', 6, 4, 4, '978-0307743657', 2, 'Enable', NOW(), NULL),
+('The Adventures of Huckleberry Finn', 8, 5, 5, '978-0486280615', 7, 'Enable', NOW(), NULL),
+('Crime and Punishment', 2, 6, 4, '978-0143107637', 6, 'Enable', NOW(), NULL),
+('1984', 2, 7, 2, '978-0451524935', 5, 'Enable', NOW(), NULL),
+('Pride and Prejudice', 7, 8, 1, '978-1503290563', 4, 'Enable', NOW(), NULL),
+('War and Peace', 2, 9, 3, '978-1400079988', 3, 'Enable', NOW(), NULL),
+('The Trial', 3, 10, 5, '978-0805210510', 2, 'Enable', NOW(), NULL),
+('Les Misérables', 2, 11, 4, '978-0451419439', 5, 'Enable', NOW(), NULL),
+('The Count of Monte Cristo', 8, 12, 1, '978-1853267333', 3, 'Enable', NOW(), NULL),
+('Norwegian Wood', 3, 13, 5, '978-0375704024', 4, 'Enable', NOW(), NULL);
+
+7. WHEN EDITING 
+ON UPDATE CURRENT_TIMESTAMP() - in atrubutes 
+
+9. BOOK_ISSUES
+
+CREATE TABLE book_issues (
+    issue_book_id INT AUTO_INCREMENT PRIMARY KEY,
+    book_id INT NOT NULL,
+    user_id INT NOT NULL,
+    issue_created DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    issue_return_date DATETIME,
+    issue_book_status ENUM('Returned', 'Not Returned') NOT NULL DEFAULT 'Not Returned',
+
+    CONSTRAINT fk_book FOREIGN KEY (book_id) REFERENCES books(book_id) ON DELETE CASCADE ON UPDATE CASCADE,
+    CONSTRAINT fk_user FOREIGN KEY (user_id) REFERENCES user(user_id) ON DELETE CASCADE ON UPDATE CASCADE
+);
+
+
+
